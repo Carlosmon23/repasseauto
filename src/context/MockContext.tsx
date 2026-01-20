@@ -43,6 +43,8 @@ interface MockContextType {
     addOffer: (carId: string, amount: number) => void;
     acceptOffer: (offerId: string) => void;
     getCarOffers: (carId: string) => Offer[];
+    theme: 'light' | 'dark';
+    toggleTheme: () => void;
 }
 
 const MockContext = createContext<MockContextType | undefined>(undefined);
@@ -51,36 +53,94 @@ export const MockProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const [user, setUser] = useState<User | null>(null);
     const [cars, setCars] = useState<Car[]>([]);
     const [offers, setOffers] = useState<Offer[]>([]);
+    const [theme, setTheme] = useState<'light' | 'dark'>('light');
+
+    const toggleTheme = () => {
+        setTheme(prev => prev === 'light' ? 'dark' : 'light');
+    };
 
     // Initial Mock Data
     useEffect(() => {
-        // Add some dummy cars if empty
         if (cars.length === 0) {
             setCars([
                 {
                     id: '1',
                     ownerId: 'seller1',
                     plate: 'ABC-1234',
-                    model: 'Jeep Compass Longitude',
+                    model: 'Jeep Compass Longitude T270',
                     year: 2022,
                     km: 45000,
-                    price: 110000,
+                    price: 135000,
                     status: 'active',
-                    photos: ['https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=400&q=80'],
-                    checklist: ['Sem avarias', 'Pneus novos'],
+                    photos: [
+                        'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80',
+                        'https://images.unsplash.com/photo-1598370933939-e4d3ca994073?auto=format&fit=crop&w=400&q=80'
+                    ],
+                    checklist: ['Revisões em dia', 'Manual e chave reserva', 'Pneus 80%', 'Pequeno risco para-choque traseiro'],
                     createdAt: new Date().toISOString()
                 },
                 {
                     id: '2',
-                    ownerId: 'seller1',
+                    ownerId: 'seller2',
                     plate: 'XYZ-9876',
-                    model: 'Honda Civic Touring',
+                    model: 'Honda Civic Touring 1.5 Turbo',
                     year: 2021,
                     km: 32000,
-                    price: 135000,
+                    price: 158000,
                     status: 'active',
-                    photos: ['https://images.unsplash.com/photo-1606611013016-969c19ba27bb?auto=format&fit=crop&w=400&q=80'],
-                    checklist: ['Risco porta direita'],
+                    photos: [
+                        'https://images.unsplash.com/photo-1606611013016-969c19ba27bb?auto=format&fit=crop&w=800&q=80',
+                        'https://images.unsplash.com/photo-1590362891175-3793005470d0?auto=format&fit=crop&w=400&q=80'
+                    ],
+                    checklist: ['Único dono', 'Sem retoques', 'Garantia de fábrica', 'Teto solar'],
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: '3',
+                    ownerId: 'seller3',
+                    plate: 'KKK-4455',
+                    model: 'Toyota Hilux SRX 4x4 Diesel',
+                    year: 2023,
+                    km: 15000,
+                    price: 289000,
+                    status: 'active',
+                    photos: [
+                        'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80',
+                        'https://images.unsplash.com/photo-1494905998402-395d579af36f?auto=format&fit=crop&w=400&q=80'
+                    ],
+                    checklist: ['Pronta entrega', 'Acessórios instalados', 'IPVA Pago'],
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: '4',
+                    ownerId: 'seller4',
+                    plate: 'DDD-1122',
+                    model: 'Volkswagen Golf GTI 2.0',
+                    year: 2018,
+                    km: 78000,
+                    price: 165000,
+                    status: 'active',
+                    photos: [
+                        'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=800&q=80',
+                        'https://images.unsplash.com/photo-1469285994282-454ceb49e63c?auto=format&fit=crop&w=400&q=80'
+                    ],
+                    checklist: ['Remap Stage 2', 'Escapamento esportivo', 'Amortecedores novos'],
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: '5',
+                    ownerId: 'seller5',
+                    plate: 'EEE-9900',
+                    model: 'BMW 320i M Sport',
+                    year: 2024,
+                    km: 2500,
+                    price: 345000,
+                    status: 'active',
+                    photos: [
+                        'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80',
+                        'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=400&q=80'
+                    ],
+                    checklist: ['Okm (Emplacada)', 'Cor Portimao Blue', 'Interior Mocha'],
                     createdAt: new Date().toISOString()
                 }
             ]);
@@ -90,7 +150,7 @@ export const MockProvider: React.FC<{ children: React.ReactNode }> = ({ children
                     carId: '1',
                     dealerId: 'dealer1',
                     dealerName: 'AutoPrime Motors',
-                    amount: 105000,
+                    amount: 130000,
                     status: 'pending',
                     createdAt: new Date().toISOString()
                 },
@@ -99,7 +159,16 @@ export const MockProvider: React.FC<{ children: React.ReactNode }> = ({ children
                     carId: '1',
                     dealerId: 'dealer2',
                     dealerName: 'Carros & Cia',
-                    amount: 108000,
+                    amount: 132500,
+                    status: 'pending',
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: '103',
+                    carId: '2',
+                    dealerId: 'dealer3',
+                    dealerName: 'Premium Select',
+                    amount: 152000,
                     status: 'pending',
                     createdAt: new Date().toISOString()
                 }
@@ -148,7 +217,7 @@ export const MockProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const getCarOffers = (carId: string) => offers.filter(o => o.carId === carId);
 
     return (
-        <MockContext.Provider value={{ user, cars, offers, login, logout, addCar, addOffer, acceptOffer, getCarOffers }}>
+        <MockContext.Provider value={{ user, cars, offers, login, logout, addCar, addOffer, acceptOffer, getCarOffers, theme, toggleTheme }}>
             {children}
         </MockContext.Provider>
     );

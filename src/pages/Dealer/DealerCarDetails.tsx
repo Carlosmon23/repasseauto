@@ -1,7 +1,7 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { useMockData } from '../../context/MockContext';
-import { ChevronLeft, CheckCircle, AlertTriangle, DollarSign, Calendar, Gauge } from 'lucide-react';
+import { ChevronLeft, CheckCircle, AlertTriangle, DollarSign, Calendar, Gauge, ShieldCheck } from 'lucide-react';
 
 const DealerCarDetails = () => {
     const { carId } = useParams();
@@ -66,6 +66,31 @@ const DealerCarDetails = () => {
                                 <CheckCircle className="h-4 w-4" /> Nenhuma avaria declarada
                             </p>
                         )}
+                    </div>
+
+                    <div className="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700">
+                        <h3 className="font-bold mb-4 flex items-center gap-2 text-primary">
+                            <ShieldCheck className="h-5 w-5" />
+                            Checklist de Inspeção
+                        </h3>
+                        <div className="grid grid-cols-2 gap-y-4">
+                            <div className="flex items-center gap-2 text-sm">
+                                <CheckCircle className="h-4 w-4 text-green-500" />
+                                <span>Pneus - Bom estado (70%)</span>
+                            </div>
+                            <div className="flex items-center gap-2 text-sm">
+                                <CheckCircle className="h-4 w-4 text-green-500" />
+                                <span>Estepe - Completo</span>
+                            </div>
+                            <div className="flex items-center gap-2 text-sm">
+                                <CheckCircle className="h-4 w-4 text-green-500" />
+                                <span>Doc - OK / IPVA Pago</span>
+                            </div>
+                            <div className="flex items-center gap-2 text-sm">
+                                <CheckCircle className="h-4 w-4 text-green-500" />
+                                <span>Manual/C. Reserva - Sim</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
